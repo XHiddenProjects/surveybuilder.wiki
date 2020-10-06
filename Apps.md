@@ -1,51 +1,119 @@
-# Config
+# Apps 
 
-Configuration is the best way to make your survey fluid and more protective. This effects everyone and only work it this is set to "Online Building mode" meaning that users can build on it. 
+### are a structure of the system, You can build your own. Here is how to do it
 
-***
-
-Main Config code:
-
-```js
-	//Set Variable here
-var Allow_Banner_display = true; //Allow to display SurveyBuilder footer(banner)
-var Allow_Console_attribute = true; //Enables the Console Log
-var Allow_Pop_up = false; //Allow alert_box to popup when a user joins
-var limit_list = ["not"]; //Removes any category on your choice. 
-var Allow_Inspect_element = true; //Allows users to use the Inspect Element
-var Allow_location_tracking = false; //Allows you to know there location.. sends this to the console.
-var Allow_API_config = false; //Enables a password that works only when a API is enabled. Password will popup when a player joins.
-var get_users_lang = true; //Gives the user lang. to the console
-var get_users_platform = true; //Give the users platform to the console.
-var get_users_usersAngent = true; //Give the users userAgent to the console.
-var test_users_cookieEnable = true; //Displays if the console should replay back if the cookie was enable
-var Collect_IP = false //The Console will display there IP_address. 
-var Allow_cPanel = true //Allow's users to have cPanel
-var maxTitle = 25; //Change the length of the title
-var username = "admin" //Enter username here 
-var banIP = [] //Enter IP adderess here
-var Allow_Database = "mySQL"; //- this supports [mySQL/SQLite] or set to [false] to disable SQL database, this will require you to have a SQL server if using 'mySQL'
- 
-```
-
-Just chance these an you should be alright
+1. Download the apps code from here [App_Code](https://github.com/surveybuilder-admin/SurveyBuilder-Apps-code)
+2. Extract it (If needed to)
+3. Replace all info before adding it into the folder
+4. **THIS IS A COPY AND PASTE CODES DO NOT ADD FOLDERS/FILES INTO ANY FOLDER**
 
 ***
 
-Some things might need to be might be changed, these are changed(added/removed)
-* limit_list
-* banIP
+# Added it in
 
-limit_list code: line: 134
-
-```js
-document.getElementById(limit_list[{currentValue}+1]).hidden = true;
+1. go to "/SurveyBuilder/Builder/SurveyBuilder[Page 2].php"
+2. Access it
+3. go to line 200 or where it says "<--Apps-->"
+4. Scroll down where is says "<--Add Apps below-->"
+5. First add the HTML code (read this [replacements.txt](https://github.com/MasterGames2020/SurveyBuilder-Apps-code/blob/master/Get-App-Codes/replacements.txt))
+```html 
+<li id="Insert-{AppName}" title="{AppName}" onclick="{AppName}()" class="{AppName} apps-config">
+<i class="[font-Awesome icon]"></i>  {AppName}
+<li class="InfoApp" onclick="{AppName}Info()">Information</li>
+<li class="Unistall" onclick="{AppName}Unistall()">Unistall APP</li>
+</li>
 ```
 
-banIP code: line: 239
+6. Now create a script tag "<script type="type/javascript"></script>" below the HTML code
+7. Now add the Info and Uninstall script
 
-```js
-if(banIP[{currentValue}+1] === data.ip){
-setInterval(function(){alert("Your account is banned");}, 0);
-} 
+```js  
+//Info
+function {AppName}Info(){
+alert("AppName: {AppName}\n\nCreator: {Username} \n\nDescription:[Description]\n\nDependencies: [Dependencies]\n\nLanguages: [Coding_languages_here]\n\nVersion: [version]\n\nNeedsConfig: [Yes/No]"); 
+}
 ```
+```js
+//Unistall
+function {AppName}Unistall(){ 
+let confirms = confirm("Are you sure you want to unistall this app?\nWarning it will remove The first {AppName} on your display sheet."); 
+if(confirms == true){ 
+let find = document.querySelector(".{Appname}-app");
+ document.getElementById("Insert-Object").removeChild(find); }
+else{ return false; } 
+}
+```
+
+8. Add your app to "/SurveyBuilder/Builder/Apps/appdata/"
+
+***
+
+9. If your thing is a configurable write this code[Optional]
+* Go to "/SurveyBuilder/Builder/Apps/appdata/"
+* Add your App there
+* Create a file called {AppName}.php
+
+```php
+<?php
+
+
+$file = fopen("{AppName}.{file_type}", "w") or die("Unable to open");
+
+$text = $_POST['configbox'];
+
+fwrite($file, $text);
+echo "File successfully been updated!";
+echo "<a href='/SurveyBuilder/builder/SurveyBuilder%5bPage%202%5d.php'><button>Back</button></a>";
+fclose($file);
+?>
+```
+
+* you must also go back to "/SurveyBuilder/Builder/SurveyBuilder[Page 2].php", Scroll down to "Configuration" at line 368
+* go to select tag or id="token"
+* add 
+```html
+<option value="{AppName}">{AppName}</option>
+```
+* Go to testCmd() function at line 395
+* add
+```js
+if(x.value == "/app {AppName}"){
+$.get(".\\Apps\\appdata\\{AppName}.{file_type}", function(data){
+
+x.value = data;
+});
+}
+```
+* Go go to ActionsT() on line 420
+* add 
+ ```js
+if(x.selectedIndex == {currentValue}+1){
+y.action = ".\\Apps\\appdata\\{AppName}.php";
+}
+```
+
+
+***
+
+
+10. Now go to "/SurveyBuilder/Builder/App_Insert.js"
+11. Add
+  ```js
+function {AppName}(){
+let x = document.createElement("DIV");
+let id = prompt("Enter ID");
+x.id = id;
+x.className = "Apps";
+x.className += " {AppName}-app";
+let fRam = document.createElement("IFRAME");
+fRam.src = ".\\Apps\\appdata\\{AppName}.{file_type}";
+fRam.style.width = "100%";
+fRam.style.height = "100%";
+x.appendChild(fRam);
+document.getElementById("Insert-Object").appendChild(x);
+```
+
+
+***
+
+There you go that is how you add your own app
