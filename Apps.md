@@ -88,7 +88,7 @@ x.value = data;
 * add 
  ```js
 if(x.selectedIndex == {currentValue}+1){
-y.action = ".\\Apps\\appdata\\{AppName}.php";
+y.action = "./Apps/appdata/{AppName}.php";
 }
 ```
 
@@ -106,9 +106,9 @@ x.id = id;
 x.className = "Apps";
 x.className += " {AppName}-app";
 let fRam = document.createElement("IFRAME");
-fRam.src = ".\\Apps\\appdata\\{AppName}.{file_type}";
-fRam.style.width = "100%";
-fRam.style.height = "100%";
+fRam.src = "./Apps/appdata/{AppName}.{file_type}";
+fRam.width = "837";
+fRam.height = "520";
 x.appendChild(fRam);
 document.getElementById("Insert-Object").appendChild(x);
 ```
