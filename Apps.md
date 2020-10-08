@@ -78,7 +78,7 @@ fclose($file);
 * add
 ```js
 if(x.value == "/app {AppName}"){
-$.get(".\\Apps\\appdata\\{AppName}.{file_type}", function(data){
+$.get("./Apps/appdata/{AppName}.{file_type}", function(data){
 
 x.value = data;
 });
