@@ -63,12 +63,12 @@ $text = $_POST['configbox'];
 
 fwrite($file, $text);
 echo "File successfully been updated!";
-echo "<a href='/SurveyBuilder/builder/SurveyBuilder%5bPage%202%5d.php'><button>Back</button></a>";
+echo "<a href='/SurveyBuilder/builder/SurveyBuilder.php'><button>Back</button></a>";
 fclose($file);
 ?>
 ```
 
-* you must also go back to "/SurveyBuilder/Builder/SurveyBuilder[Page 2].php", Scroll down to "Configuration" at line 368
+* you must also go back to "/SurveyBuilder/Builder/SurveyBuilder.php", Scroll down to "Configuration" at line 368
 * go to select tag or id="token"
 * add 
 ```html
