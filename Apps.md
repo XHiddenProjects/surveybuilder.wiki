@@ -11,7 +11,7 @@
 
 # Added it in
 
-1. go to "/SurveyBuilder/Builder/SurveyBuilder[Page 2].php"
+1. go to "/SurveyBuilder/Builder/SurveyBuilder.php"
 2. Access it
 3. go to line 200 or where it says "<--Apps-->"
 4. Scroll down where is says "<--Add Apps below-->"
