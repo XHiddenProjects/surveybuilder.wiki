@@ -111,6 +111,7 @@ fRam.width = "837";
 fRam.height = "520";
 x.appendChild(fRam);
 document.getElementById("Insert-Object").appendChild(x);
+}
 ```
 
 
